@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-ink font-body antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+  :focus-visible {
+    outline: 2px solid #C9A227;
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  /* Certificate-style dashed rule used as a section divider — evokes a
+     stitched border on an accreditation document. */
+  .stitch-line {
+    background-image: repeating-linear-gradient(
+      90deg,
+      #C9A227 0px,
+      #C9A227 6px,
+      transparent 6px,
+      transparent 14px
+    );
+    height: 2px;
+  }
+
+  .container-page {
+    @apply mx-auto max-w-8xl px-6 md:px-10;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs tracking-[0.2em] uppercase text-support;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
